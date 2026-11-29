@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+
+  <!-- Base Styles -->
+  <style>
+    @layer base {
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#f8f9ff",
+            "on-background": "#121c2a",
+            "surface": "#f8f9ff",
+            "surface-bright": "#f8f9ff",
+            "surface-dim": "#d0dbed",
+            "surface-variant": "#d9e3f6",
+            "surface-tint": "#455f87",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e6eeff",
+            "surface-container-high": "#dee9fc",
+            "surface-container-highest": "#d9e3f6",
+            "on-surface": "#121c2a",
+            "on-surface-variant": "#43474e",
+            "inverse-surface": "#27313f",
+            "inverse-on-surface": "#eaf1ff",
+            "inverse-primary": "#adc8f5",
+            "outline": "#74777f",
+            "outline-variant": "#c4c6cf",
+
+            "primary": "#022448",
+            "on-primary": "#ffffff",
+            "primary-container": "#1e3a5f",
+            "on-primary-container": "#8aa4cf",
+            "primary-fixed": "#d5e3ff",
+            "primary-fixed-dim": "#adc8f5",
+            "on-primary-fixed": "#001c3b",
+            "on-primary-fixed-variant": "#2d486d",
+
+            "secondary": "#505f7b",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#ceddfe",
+            "on-secondary-container": "#52617d",
+            "secondary-fixed": "#d6e3ff",
+            "secondary-fixed-dim": "#b7c7e7",
+            "on-secondary-fixed": "#0b1c34",
+            "on-secondary-fixed-variant": "#384762",
+
+            "tertiary": "#1e252a",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#343a40",
+            "on-tertiary-container": "#9da4ab",
+            "tertiary-fixed": "#dde3eb",
+            "tertiary-fixed-dim": "#c1c7cf",
+            "on-tertiary-fixed": "#161c22",
+            "on-tertiary-fixed-variant": "#41474e",
+
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2.5rem",
+            "margin-mobile": "1rem"
+          },
+          fontFamily: {
+            "display-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          fontSize: {
+            "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "display-lg-mobile": ["30px", { lineHeight: "38px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-lg-mobile": ["22px", { lineHeight: "30px", fontWeight: "600" }],
+            "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-background font-body-md text-on-surface antialiased">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#0B192C] text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+
+    <div class="flex flex-col">
+      <!-- Brand -->
+      <div class="px-space-md py-space-lg flex items-center gap-space-sm">
+        <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary-fixed text-[24px]">shield</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">CyberSense</span>
+          <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">ADMIN PANEL</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <div class="px-space-md pt-space-md pb-space-xs">
+        <span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider font-semibold">MAIN NAVIGATION</span>
+      </div>
+
+      <nav class="px-space-sm flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-semibold">
+        <a href="overview.html" data-path="overview"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Overview</span>
+        </a>
+
+        <a href="users.html" data-path="users"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span>Users</span>
+        </a>
+
+        <a href="behavior_analytics.html" data-path="behavior-analytics"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+          <span>Behavior Analytics</span>
+        </a>
+
+        <a href="questions.html" data-path="questions"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">help_center</span>
+          <span>Questions</span>
+        </a>
+
+        <a href="recomendations_manage.html" data-path="recommendations"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span>Recommendations</span>
+        </a>
+
+        <a href="audit_log.html" data-path="audit-log"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span>Audit Log</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="p-space-sm flex flex-col gap-space-xs">
+      <nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-semibold">
+        <a href="profile.html" data-path="admin-profile" aria-current="page"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary font-semibold">
+          <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+          <span>Admin Profile</span>
+        </a>
+
+        <a href="#" data-path="logout"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span>Log Out</span>
+        </a>
+      </nav>
+    </div>
+
+  </aside>
+
+
+  <!-- ===================== PAGE WRAPPER ===================== -->
+  <div class="pl-64">
+
+    <!-- Top Bar -->
+    <header class="fixed top-0 left-64 right-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="h-16 px-space-xl flex items-center justify-between">
+
+        <div class="flex items-center gap-space-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-primary">shield</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">/</span>
+          <span class="font-headline-sm text-headline-sm text-on-surface">CyberSense Admin Portal</span>
+        </div>
+
+      <a href="profile.html" title="Admin Profile" aria-label="Buka Admin Profile" class="flex items-center gap-3 rounded-full hover:opacity-80 transition-opacity cursor-pointer">
+        <span class="text-sm font-semibold text-slate-800 leading-tight">Admin Security</span>
+        <div class="w-9 h-9 rounded-full bg-[#0d1f38] text-white flex items-center justify-center font-semibold text-xs ring-2 ring-slate-100">AS</div>
+      </a>
+
+      </div>
+    </header>
+
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="relative pt-16 bg-background min-h-screen">
+      <div class="max-w-7xl mx-auto px-space-xl py-space-xl">
+        <div class="flex flex-col w-full">
+
+          <!-- Notification Toast -->
+          <div id="toast-notification"
+               class="fixed top-20 right-8 z-50 transform transition-all duration-300 translate-y-[-100%] opacity-0 pointer-events-none">
+            <div class="flex items-center gap-space-sm bg-surface-container-lowest text-on-surface px-space-md py-space-sm rounded-lg shadow-xl border border-outline-variant/30">
+              <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+              <div class="flex flex-col">
+                <span class="font-label-md text-label-md font-semibold text-primary">Informasi Diperbarui</span>
+                <span class="font-body-sm text-body-sm text-secondary">Personal information updated successfully.</span>
+              </div>
+              <button type="button" onclick="dismissToast()" class="ml-space-sm text-secondary hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Page Header -->
+          <header class="flex flex-col gap-1 mb-space-lg">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Admin Profile</h1>
+            <p class="font-body-md text-body-md text-secondary">Manage your administrator account information and security settings.</p>
+          </header>
+
+          <!-- Profile Summary Card -->
+          <div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-lg border border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md max-w-3xl">
+            <div class="flex items-center gap-space-md">
+              <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md font-bold select-none tracking-tight flex-shrink-0">AS</div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-space-sm flex-wrap">
+                  <h2 class="font-headline-md text-headline-md text-on-surface">Admin Security</h2>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-secondary-container text-primary">
+                    <span class="material-symbols-outlined text-[14px]">shield_person</span>
+                    Administrator
+                  </span>
+                </div>
+                <span class="font-body-md text-body-md text-secondary">admin.security@cybersense.edu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Sections -->
+          <div class="flex flex-col gap-space-lg max-w-3xl">
+
+            <!-- Personal Information -->
+            <div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg border border-outline-variant/20">
+              <div class="flex flex-col mb-space-md">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Personal Information</h3>
+                <p class="font-body-sm text-body-sm text-secondary">Manage your basic account identity.</p>
+              </div>
+
+              <form id="personal-info-form" class="space-y-space-md" onsubmit="handleProfileUpdate(event)">
+                <div class="flex flex-col gap-1.5">
+                  <label for="admin-name" class="font-label-md text-label-md text-on-surface font-semibold">
+                    Full Name <span class="text-error">*</span>
+                  </label>
+                  <input id="admin-name" name="adminName" type="text" value="Admin Security" placeholder="Enter full name" required
+                         class="h-[42px] px-3.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg border border-outline-variant focus:border-primary focus:outline-none transition-colors">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="admin-email" class="font-label-md text-label-md text-on-surface font-semibold">
+                    Email Address <span class="text-error">*</span>
+                  </label>
+                  <input id="admin-email" name="adminEmail" type="email" value="admin.security@cybersense.edu" placeholder="Enter email address" required
+                         class="h-[42px] px-3.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg border border-outline-variant focus:border-primary focus:outline-none transition-colors">
+                </div>
+
+                <div class="pt-space-xs">
+                  <button type="submit"
+                          class="h-[40px] px-space-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg transition-colors flex items-center gap-2 cursor-pointer shadow-sm active:translate-y-px">
+                    <span class="material-symbols-outlined text-[18px]">save</span>
+                    <span>Save Changes</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Account Security -->
+            <div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg border border-outline-variant/20">
+              <div class="flex flex-col mb-space-md">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Account Security</h3>
+                <p class="font-body-sm text-body-sm text-secondary">Manage your account password.</p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md p-space-md rounded-lg bg-surface-container-low/60 border border-outline-variant/20">
+                <div class="flex items-center gap-space-md">
+                  <div class="w-11 h-11 rounded-lg bg-secondary-container flex items-center justify-center text-primary flex-shrink-0">
+                    <span class="material-symbols-outlined text-[24px]">key</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label-lg text-label-lg font-semibold text-on-surface">Password</span>
+                    <span class="font-body-sm text-body-sm text-secondary">Update your account password.</span>
+                  </div>
+                </div>
+
+                <button type="button" onclick="openPasswordModal()"
+                        class="h-[38px] px-space-md bg-surface-container-lowest hover:bg-surface-container-low text-primary border border-outline-variant/60 font-label-md text-label-md rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shadow-sm">
+                  <span class="material-symbols-outlined text-[16px]">edit_note</span>
+                  <span>Change Password</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Change Password Modal -->
+          <div id="password-modal"
+               class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+            <div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-outline-variant/30 flex flex-col transform transition-all">
+
+              <!-- Modal Header -->
+              <div class="flex items-center justify-between px-space-lg py-space-md border-b border-surface-container">
+                <div class="flex flex-col">
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Change Password</h2>
+                  <span class="font-body-sm text-body-sm text-secondary">Update your credentials to maintain institutional security.</span>
+                </div>
+                <button type="button" onclick="closePasswordModal()"
+                        class="w-8 h-8 rounded-lg flex items-center justify-center text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+
+              <!-- Modal Body -->
+              <form id="password-change-form" class="p-space-lg flex flex-col gap-space-md" onsubmit="handlePasswordUpdate(event)">
+
+                <!-- Current Password -->
+                <div class="flex flex-col gap-1">
+                  <label for="current-password" class="font-label-md text-label-md font-semibold text-on-surface">Current Password</label>
+                  <div class="relative">
+                    <input id="current-password" type="password" placeholder="Enter current password" required
+                           class="w-full h-[42px] pl-3.5 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg border border-outline-variant focus:border-primary focus:outline-none transition-colors">
+                    <button type="button" onclick="togglePasswordVisibility('current-password', this)"
+                            class="absolute right-2.5 top-2.5 text-secondary hover:text-on-surface focus:outline-none">
+                      <span class="material-symbols-outlined text-[20px]">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- New Password -->
+                <div class="flex flex-col gap-1">
+                  <label for="new-password" class="font-label-md text-label-md font-semibold text-on-surface">New Password</label>
+                  <div class="relative">
+                    <input id="new-password" type="password" placeholder="Enter new password" required
+                           class="w-full h-[42px] pl-3.5 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg border border-outline-variant focus:border-primary focus:outline-none transition-colors">
+                    <button type="button" onclick="togglePasswordVisibility('new-password', this)"
+                            class="absolute right-2.5 top-2.5 text-secondary hover:text-on-surface focus:outline-none">
+                      <span class="material-symbols-outlined text-[20px]">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="flex flex-col gap-1">
+                  <label for="confirm-password" class="font-label-md text-label-md font-semibold text-on-surface">Confirm New Password</label>
+                  <div class="relative">
+                    <input id="confirm-password" type="password" placeholder="Confirm new password" required
+                           class="w-full h-[42px] pl-3.5 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg border border-outline-variant focus:border-primary focus:outline-none transition-colors">
+                    <button type="button" onclick="togglePasswordVisibility('confirm-password', this)"
+                            class="absolute right-2.5 top-2.5 text-secondary hover:text-on-surface focus:outline-none">
+                      <span class="material-symbols-outlined text-[20px]">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="bg-surface-container-low rounded-lg p-space-md border border-outline-variant/20 flex flex-col gap-2">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Password Requirements:</span>
+                  <ul class="space-y-1 font-body-sm text-body-sm text-secondary">
+                    <li class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                      <span>Must be at least 10 characters long</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                      <span>Must include uppercase, lowercase, and numeric characters</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                      <span>Must differ from your current password</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                      <span>New password and confirmation must match</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-surface-container">
+                  <button type="button" onclick="closePasswordModal()"
+                          class="h-[38px] px-space-md text-secondary hover:text-on-surface hover:bg-surface-container font-label-md text-label-md rounded-lg transition-colors cursor-pointer">
+                    Cancel
+                  </button>
+                  <button type="submit"
+                          class="h-[38px] px-space-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg transition-colors cursor-pointer shadow-sm active:translate-y-px">
+                    Update Password
+                  </button>
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    /* ---------- Toast ---------- */
+    function showToast(title, message) {
+      const toast = document.getElementById('toast-notification');
+      if (!toast) return;
+
+      if (title) toast.querySelector('.font-label-md').textContent = title;
+      if (message) toast.querySelector('.font-body-sm').textContent = message;
+
+      toast.classList.remove('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        dismissToast();
+      }, 4000);
+    }
+
+    function dismissToast() {
+      const toast = document.getElementById('toast-notification');
+      if (!toast) return;
+
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
+    }
+
+    /* ---------- Personal Information ---------- */
+    function handleProfileUpdate(event) {
+      event.preventDefault();
+      showToast('Informasi Diperbarui', 'Personal information updated successfully.');
+    }
+
+    /* ---------- Password Modal ---------- */
+    function openPasswordModal() {
+      const modal = document.getElementById('password-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('password-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.getElementById('password-change-form').reset();
+      }
+    }
+
+    function togglePasswordVisibility(fieldId, triggerBtn) {
+      const input = document.getElementById(fieldId);
+      const icon = triggerBtn.querySelector('.material-symbols-outlined');
+      if (!input || !icon) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function handlePasswordUpdate(event) {
+      event.preventDefault();
+
+      const newPwd = document.getElementById('new-password').value;
+      const confirmPwd = document.getElementById('confirm-password').value;
+
+      if (newPwd !== confirmPwd) {
+        alert('Password confirmation does not match the new password.');
+        return;
+      }
+
+      closePasswordModal();
+      showToast('Kata Sandi Diperbarui', 'Administrator password updated successfully.');
+    }
+
+    /* ---------- Close modal on backdrop click ---------- */
+    document.getElementById('password-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closePasswordModal();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

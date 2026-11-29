@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSense Admin - Questions Management</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+
+  <!-- Base Styles -->
+  <style>
+    @layer base {
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f8f9fa",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f0f4f9",
+            "surface-container": "#e8eef8",
+            "surface-container-high": "#dee9fc",
+            "surface-container-highest": "#d9e3f0",
+            "on-surface": "#121c2a",
+            "on-surface-variant": "#5f687a",
+            "inverse-surface": "#27313f",
+            "outline": "#74777f",
+            "outline-variant": "#d0d7e2",
+
+            "primary": "#0d1f38",
+            "on-primary": "#ffffff",
+            "primary-container": "#1a3254",
+            "on-primary-container": "#8aa4cf",
+            "sidebar-bg": "#0d1f38",
+
+            "secondary": "#505f7b",
+            "secondary-container": "#ceddfe",
+
+            "on-tertiary": "#ffffff",
+
+            "error": "#ba1a1a",
+            "on-error": "#ffffff"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#f0f4f9] font-sans text-on-surface antialiased min-h-full">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#0B192C] text-white z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+
+    <div class="flex flex-col">
+      <!-- Branding -->
+      <div class="px-4 py-6 flex items-center gap-2">
+        <div class="w-10 h-10 rounded-lg bg-[#1e3a5f] flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#d5e3ff] text-[24px]">shield</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[16px] leading-6 font-semibold text-white tracking-tight">CyberSense</span>
+          <span class="text-[11px] leading-[14px] font-semibold text-[#b7c7e7] uppercase tracking-wider">ADMIN PANEL</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <div class="px-4 pt-4 pb-1">
+        <span class="text-[11px] leading-[14px] text-[#8aa4cf] uppercase tracking-wider font-semibold">MAIN NAVIGATION</span>
+      </div>
+
+      <nav class="px-2 flex flex-col gap-1">
+        <a href="overview.html" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="users.html" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span>Users</span>
+        </a>
+        <a href="behavior_analytics.html" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+          <span>Behavior Analytics</span>
+        </a>
+        <a href="questions.html" aria-current="page" class="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#1e3a5f] text-white font-semibold text-[14px] leading-5">
+          <span class="material-symbols-outlined text-[20px]">help_center</span>
+          <span>Questions</span>
+        </a>
+        <a href="recomendations_manage.html" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span>Recommendations</span>
+        </a>
+        <a href="audit_log.html" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span>Audit Log</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="p-2 flex flex-col gap-1">
+      <nav class="flex flex-col gap-1">
+        <a href="profile.html" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+          <span>Admin Profile</span>
+        </a>
+        <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[#b7c7e7] hover:bg-[#1e3a5f] hover:text-white transition-colors text-[14px] leading-5 font-medium">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span>Log Out</span>
+        </a>
+      </nav>
+    </div>
+
+  </aside>
+
+
+  <!-- ===================== PAGE WRAPPER ===================== -->
+  <div class="pl-64">
+
+    <!-- Top Header Bar -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 z-40 flex items-center justify-between px-8">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-slate-500 text-[20px]">security</span>
+        <span class="font-semibold text-slate-800 text-sm tracking-tight">CyberSense Admin Portal</span>
+      </div>
+
+      <a href="profile.html" title="Admin Profile" aria-label="Buka Admin Profile" class="flex items-center gap-3 rounded-full hover:opacity-80 transition-opacity cursor-pointer">
+        <span class="text-sm font-semibold text-slate-800 leading-tight">Admin Security</span>
+        <div class="w-9 h-9 rounded-full bg-[#0d1f38] text-white flex items-center justify-center font-semibold text-xs ring-2 ring-slate-100">AS</div>
+      </a>
+    </header>
+
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="w-full pt-20 pb-12 px-8 min-h-screen">
+      <div class="max-w-7xl mx-auto flex flex-col">
+
+        <!-- Page Title -->
+        <section class="mb-6">
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Questions Management</h1>
+          <p class="text-sm text-slate-500 mt-1">
+            Manage assessment questions across CyberSense security behavior categories.
+          </p>
+        </section>
+
+        <!-- Summary Statistics -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+
+          <!-- Total Questions -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-semibold text-slate-400 tracking-wider uppercase block">Total Questions</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span id="statTotalQuestions" class="text-3xl font-bold text-slate-900 tracking-tight">18</span>
+              </div>
+              <span class="text-xs text-slate-500 font-normal mt-0.5 block">Assessment questions</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
+              <span class="material-symbols-outlined text-[24px]">quiz</span>
+            </div>
+          </div>
+
+          <!-- Total Categories -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-semibold text-slate-400 tracking-wider uppercase block">Total Categories</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span class="text-3xl font-bold text-slate-900 tracking-tight">6</span>
+              </div>
+              <span class="text-xs text-slate-500 font-normal mt-0.5 block">Security behavior categories</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center border border-slate-200">
+              <span class="material-symbols-outlined text-[24px]">grid_view</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Questions Card -->
+        <section class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden mb-6">
+
+          <!-- Card Toolbar -->
+          <div class="p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-b border-slate-100">
+
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-slate-500 text-[20px]">format_list_bulleted</span>
+              <h2 class="text-base font-semibold text-slate-900">Assessment Questions</h2>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+
+              <!-- Search -->
+              <div class="relative w-full sm:w-72">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+                <input id="questionSearchInput" type="text" placeholder="Search questions..."
+                       class="w-full h-9 pl-9 pr-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 focus:bg-white transition-all">
+              </div>
+
+              <!-- Category Filter -->
+              <div class="relative w-full sm:w-56">
+                <select id="categoryFilterSelect"
+                        class="w-full h-9 pl-3 pr-8 appearance-none bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 focus:bg-white transition-all cursor-pointer font-medium">
+                  <option value="ALL">All Categories</option>
+                  <option value="Password Management">Password Management</option>
+                  <option value="Email &amp; Links">Email &amp; Links</option>
+                  <option value="Internet &amp; Public WiFi">Internet &amp; Public WiFi</option>
+                  <option value="Social Media &amp; Privacy">Social Media &amp; Privacy</option>
+                  <option value="Devices &amp; Physical Security">Devices &amp; Physical Security</option>
+                  <option value="Awareness &amp; Incident Reporting">Awareness &amp; Incident Reporting</option>
+                </select>
+                <span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">expand_more</span>
+              </div>
+
+              <!-- Add Question Button -->
+              <button type="button" onclick="openAddModal()"
+                      class="w-full sm:w-auto h-9 px-4 rounded-lg bg-[#0d1f38] hover:bg-[#1a3254] text-white text-xs font-semibold shadow-sm transition-colors flex items-center justify-center gap-2 whitespace-nowrap active:translate-y-px">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>Add Question</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Questions Table -->
+          <div class="overflow-x-auto w-full">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="bg-slate-50/80 text-slate-500 font-semibold uppercase tracking-wider border-b border-slate-200/80">
+                  <th class="py-3.5 px-4 w-[8%]">Question ID</th>
+                  <th class="py-3.5 px-4 w-[36%]">Question Text</th>
+                  <th class="py-3.5 px-4 w-[24%]">Category</th>
+                  <th class="py-3.5 px-4 w-[16%]">Scoring Type</th>
+                  <th class="py-3.5 px-4 w-[10%]">Last Updated</th>
+                  <th class="py-3.5 px-4 text-center w-[6%] min-w-[70px]">Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="questionsTableBody" class="divide-y divide-slate-100">
+                <!-- Rows are rendered from questionsStore by renderQuestionsTable() -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50/50">
+            <span id="paginationSummary" class="text-xs text-slate-500"></span>
+            <div id="paginationControls" class="flex items-center gap-1"></div>
+          </div>
+
+        </section>
+
+        <!-- Assessment Integrity Notice -->
+        <section class="bg-blue-50/70 border border-blue-100/90 rounded-xl p-4 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-[#0d1f38] text-blue-300 flex-shrink-0 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[19px]">verified_user</span>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Assessment Integrity</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              CyberSense uses a fixed assessment structure consisting of 18 questions across six security behavior categories. Administrators may refine question wording without changing the assessment structure or scoring methodology.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- ADD QUESTION MODAL -->
+  <div id="addModalOverlay" class="fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden p-4 overflow-y-auto">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto flex flex-col">
+
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
+            <span class="material-symbols-outlined text-[20px]">add_circle</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Add Question</h3>
+            <span class="text-xs text-slate-500">Create a new assessment question and set its category and scoring type.</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeAddModal()"
+                class="w-8 h-8 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="addQuestionForm" class="p-6 space-y-4" onsubmit="handleAddSubmit(event)">
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">Question ID</label>
+          <div class="flex items-center gap-2">
+            <input id="addFieldQid" type="text" value="Q19" readonly
+                   class="w-36 h-9 px-3 bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg cursor-not-allowed">
+            <span class="text-xs text-slate-400 font-normal flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">lock</span> Auto-generated identifier
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label for="addFieldQuestionEn" class="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block mb-1.5">
+            Question Text <span class="text-red-500">*</span>
+          </label>
+          <textarea id="addFieldQuestionEn" rows="4" required placeholder="Enter full question wording..."
+                    class="w-full p-3 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 leading-relaxed transition-all"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+            <label for="addFieldCategory" class="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block mb-1.5">
+              Category <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <select id="addFieldCategory" required
+                      class="w-full h-9 pl-3 pr-8 appearance-none bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 focus:bg-white transition-all cursor-pointer font-medium">
+                <option value="Password Management">Password Management</option>
+                <option value="Email &amp; Links">Email &amp; Links</option>
+                <option value="Internet &amp; Public WiFi">Internet &amp; Public WiFi</option>
+                <option value="Social Media &amp; Privacy">Social Media &amp; Privacy</option>
+                <option value="Devices &amp; Physical Security">Devices &amp; Physical Security</option>
+                <option value="Awareness &amp; Incident Reporting">Awareness &amp; Incident Reporting</option>
+              </select>
+              <span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">expand_more</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="addFieldScoringType" class="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block mb-1.5">
+              Scoring Type <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <select id="addFieldScoringType" required
+                      class="w-full h-9 pl-3 pr-8 appearance-none bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 focus:bg-white transition-all cursor-pointer font-medium">
+                <option value="Direct Scoring">Direct Scoring (Normal scale 1-5 where 5 = best habit)</option>
+                <option value="Reverse Scoring">Reverse Scoring (Inverted scale where 1 = best habit)</option>
+              </select>
+              <span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">expand_more</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeAddModal()"
+                  class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+            Cancel
+          </button>
+          <button type="submit"
+                  class="px-4 py-2 rounded-lg bg-primary-container hover:bg-[#162a47] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">add</span> Add Question
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT QUESTION MODAL -->
+  <div id="editModalOverlay" class="fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden p-4 overflow-y-auto">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto flex flex-col">
+
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
+            <span class="material-symbols-outlined text-[20px]">edit_note</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Edit Question</h3>
+            <span class="text-xs text-slate-500">Update the question information and assessment settings.</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeEditModal()"
+                class="w-8 h-8 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="editQuestionForm" class="p-6 space-y-4" onsubmit="handleEditSubmit(event)">
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">Question ID</label>
+          <div class="flex items-center gap-2">
+            <input id="editFieldQid" type="text" value="Q01" readonly
+                   class="w-36 h-9 px-3 bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg cursor-not-allowed">
+            <span class="text-xs text-slate-400 font-normal flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">lock</span> Read-only identifier
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label for="editFieldQuestionEn" class="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block mb-1.5">
+            Question Text <span class="text-red-500">*</span>
+          </label>
+          <textarea id="editFieldQuestionEn" rows="4" required placeholder="Enter full question wording..."
+                    class="w-full p-3 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 leading-relaxed transition-all"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+            <label for="editFieldCategory" class="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block mb-1.5">
+              Category <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <select id="editFieldCategory"
+                      class="w-full h-9 pl-3 pr-8 appearance-none bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 focus:bg-white transition-all cursor-pointer font-medium">
+                <option value="Password Management">Password Management</option>
+                <option value="Email &amp; Links">Email &amp; Links</option>
+                <option value="Internet &amp; Public WiFi">Internet &amp; Public WiFi</option>
+                <option value="Social Media &amp; Privacy">Social Media &amp; Privacy</option>
+                <option value="Devices &amp; Physical Security">Devices &amp; Physical Security</option>
+                <option value="Awareness &amp; Incident Reporting">Awareness &amp; Incident Reporting</option>
+              </select>
+              <span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">expand_more</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="editFieldScoringType" class="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block mb-1.5">
+              Scoring Type <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <select id="editFieldScoringType"
+                      class="w-full h-9 pl-3 pr-8 appearance-none bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 focus:bg-white transition-all cursor-pointer font-medium">
+                <option value="Direct Scoring">Direct Scoring (Normal scale 1-5 where 5 = best habit)</option>
+                <option value="Reverse Scoring">Reverse Scoring (Inverted scale where 1 = best habit)</option>
+              </select>
+              <span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">expand_more</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeEditModal()"
+                  class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+            Cancel
+          </button>
+          <button type="submit"
+                  class="px-4 py-2 rounded-lg bg-primary-container hover:bg-[#162a47] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">save</span> Save Changes
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmModalOverlay" class="fixed inset-0 z-[70] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-md p-6 flex flex-col">
+      <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
+        <span class="material-symbols-outlined text-[22px]">verified</span>
+      </div>
+      <h3 class="text-base font-bold text-slate-900">Confirm Question Update</h3>
+      <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+        Please confirm that the updated wording preserves the original meaning of this assessment question. This change will be recorded in the administrator audit log.
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()"
+                class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+          Cancel
+        </button>
+        <button type="button" onclick="finalizeUpdate()"
+                class="px-4 py-2 rounded-lg bg-[#0d1f38] hover:bg-[#1a3254] text-white text-xs font-semibold shadow-xs transition-colors">
+          Confirm Update
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification"
+       class="fixed bottom-6 right-6 z-[80] bg-[#0d1f38] text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="material-symbols-outlined text-emerald-400 text-[20px]">check_circle</span>
+    <span id="toastMessage" class="text-xs font-medium">Question updated successfully. Change logged in audit trail.</span>
+  </div>
+
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    /* =========================================================
+       DATA STORE
+       Sumber: CyberSense_Pertanyaan_dan_Rekomendasi.pdf (bagian B)
+       ========================================================= */
+    const SEED_DATE = "28 Nov 2026";
+
+    const questionsStore = {
+      Q01: { id: "Q01", en: "I enable multi-factor authentication (MFA) on my important accounts.", category: "Password Management", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q02: { id: "Q02", en: "I use the same password for several different accounts.", category: "Password Management", scoringType: "Reverse Scoring", lastUpdated: SEED_DATE },
+      Q03: { id: "Q03", en: "I use long, unique passwords or passphrases that are difficult to guess.", category: "Password Management", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+
+      Q04: { id: "Q04", en: "I click links in emails or messages before checking where they lead.", category: "Email & Links", scoringType: "Reverse Scoring", lastUpdated: SEED_DATE },
+      Q05: { id: "Q05", en: "I check the sender’s full email address before opening unexpected links or attachments.", category: "Email & Links", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q06: { id: "Q06", en: "I recognize urgent or threatening messages as possible phishing attempts.", category: "Email & Links", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+
+      Q07: { id: "Q07", en: "I access sensitive accounts over public Wi-Fi without using a trusted protection method.", category: "Internet & Public WiFi", scoringType: "Reverse Scoring", lastUpdated: SEED_DATE },
+      Q08: { id: "Q08", en: "I check that a website uses HTTPS before entering personal information.", category: "Internet & Public WiFi", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q09: { id: "Q09", en: "I turn off automatic connections to unknown or unfamiliar Wi-Fi networks.", category: "Internet & Public WiFi", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+
+      Q10: { id: "Q10", en: "I limit who can view my social media posts and personal profile information.", category: "Social Media & Privacy", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q11: { id: "Q11", en: "I share personal information such as my address, phone number, or student ID publicly on social media.", category: "Social Media & Privacy", scoringType: "Reverse Scoring", lastUpdated: SEED_DATE },
+      Q12: { id: "Q12", en: "I share my real-time location publicly on social media.", category: "Social Media & Privacy", scoringType: "Reverse Scoring", lastUpdated: SEED_DATE },
+
+      Q13: { id: "Q13", en: "I lock my phone and computer with a PIN, password, or biometric protection.", category: "Devices & Physical Security", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q14: { id: "Q14", en: "I install applications from unofficial or untrusted sources.", category: "Devices & Physical Security", scoringType: "Reverse Scoring", lastUpdated: SEED_DATE },
+      Q15: { id: "Q15", en: "I keep my operating system and applications up to date.", category: "Devices & Physical Security", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+
+      Q16: { id: "Q16", en: "I know the official steps for reporting or recovering an account that has been compromised.", category: "Awareness & Incident Reporting", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q17: { id: "Q17", en: "I report suspicious emails or messages using the platform’s reporting feature.", category: "Awareness & Incident Reporting", scoringType: "Direct Scoring", lastUpdated: SEED_DATE },
+      Q18: { id: "Q18", en: "I can recognize common signs of phishing and social engineering.", category: "Awareness & Incident Reporting", scoringType: "Direct Scoring", lastUpdated: SEED_DATE }
+    };
+
+    const PAGE_SIZE = 8;
+    let currentPage = 1;
+    let activeQid = null;
+    let nextQidNumber = 19;      // next auto-generated question number
+    let toastTimer = null;
+
+    const tableBody = document.getElementById("questionsTableBody");
+    const searchInput = document.getElementById("questionSearchInput");
+    const categorySelect = document.getElementById("categoryFilterSelect");
+
+
+    /* =========================================================
+       HELPERS
+       ========================================================= */
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatQid(number) {
+      return "Q" + String(number).padStart(2, "0");
+    }
+
+    function formatToday() {
+      return new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function scoringHtml(type) {
+      if (type === "Reverse Scoring") {
+        return '<span class="inline-flex items-center gap-1.5 text-xs text-amber-800 font-medium"><span class="material-symbols-outlined text-[15px] text-amber-600">swap_vert</span>Reverse Scoring</span>';
+      }
+      return '<span class="inline-flex items-center gap-1.5 text-xs text-slate-700 font-medium"><span class="material-symbols-outlined text-[15px] text-blue-600">trending_up</span>Direct Scoring</span>';
+    }
+
+    function buildRowHtml(item) {
+      return `
+        <td class="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">${item.id}</td>
+        <td class="py-3.5 px-4 font-normal text-slate-800 leading-relaxed">${escapeHtml(item.en)}</td>
+        <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-100">${escapeHtml(item.category)}</span></td>
+        <td class="py-3.5 px-4 whitespace-nowrap">${scoringHtml(item.scoringType)}</td>
+        <td class="py-3.5 px-4 whitespace-nowrap text-slate-500 font-normal">${item.lastUpdated}</td>
+        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+          <div class="inline-flex items-center justify-center gap-1">
+            <button type="button" onclick="triggerEdit('${item.id}')" title="Edit Question" class="p-1.5 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+            <button type="button" onclick="triggerDelete('${item.id}')" title="Delete Question" class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-rose-50 rounded-lg transition-colors"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+          </div>
+        </td>`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      if (message) document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+      }, 3500);
+    }
+
+
+    /* =========================================================
+       FILTER + PAGINATION + RENDER
+       ========================================================= */
+    function getFilteredQuestions() {
+      const query = (searchInput.value || "").toLowerCase().trim();
+      const selectedCat = categorySelect.value;
+
+      return Object.values(questionsStore).filter(item => {
+        const matchesQuery = item.en.toLowerCase().includes(query) || item.id.toLowerCase().includes(query);
+        const matchesCat = selectedCat === "ALL" || item.category === selectedCat;
+        return matchesQuery && matchesCat;
+      });
+    }
+
+    function renderQuestionsTable() {
+      const filtered = getFilteredQuestions();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      tableBody.innerHTML = "";
+      if (pageItems.length === 0) {
+        const empty = document.createElement("tr");
+        empty.innerHTML = '<td colspan="6" class="py-10 px-4 text-center text-slate-400">No questions match your search or filter.</td>';
+        tableBody.appendChild(empty);
+      } else {
+        pageItems.forEach(item => {
+          const row = document.createElement("tr");
+          row.className = "hover:bg-slate-50/80 transition-colors";
+          row.setAttribute("data-qid", item.id);
+          row.innerHTML = buildRowHtml(item);
+          tableBody.appendChild(row);
+        });
+      }
+
+      const range = filtered.length === 0 ? "0" : `${start + 1}-${start + pageItems.length}`;
+      document.getElementById("paginationSummary").innerHTML =
+        `Showing <span class="font-semibold text-slate-700">${range}</span> of <span class="font-semibold text-slate-700">${filtered.length}</span> questions`;
+      document.getElementById("statTotalQuestions").textContent = Object.keys(questionsStore).length;
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const prevDisabled = currentPage <= 1;
+      const nextDisabled = currentPage >= totalPages;
+      const navBase = "h-8 px-2.5 rounded-md border border-slate-200 bg-white text-xs font-medium flex items-center gap-1";
+
+      let html = `
+        <button type="button" onclick="goToPage(${currentPage - 1})" ${prevDisabled ? "disabled" : ""}
+                class="${navBase} ${prevDisabled ? "text-slate-400 cursor-not-allowed opacity-60" : "text-slate-700 hover:bg-slate-100 transition-colors"}">
+          <span class="material-symbols-outlined text-[15px]">chevron_left</span><span>Previous</span>
+        </button>`;
+
+      for (let p = 1; p <= totalPages; p++) {
+        html += p === currentPage
+          ? `<button type="button" class="w-8 h-8 rounded-md bg-[#0d1f38] text-white text-xs font-semibold shadow-xs">${p}</button>`
+          : `<button type="button" onclick="goToPage(${p})" class="w-8 h-8 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-medium transition-colors">${p}</button>`;
+      }
+
+      html += `
+        <button type="button" onclick="goToPage(${currentPage + 1})" ${nextDisabled ? "disabled" : ""}
+                class="${navBase} ${nextDisabled ? "text-slate-400 cursor-not-allowed opacity-60" : "text-slate-700 hover:bg-slate-100 transition-colors"}">
+          <span>Next</span><span class="material-symbols-outlined text-[15px]">chevron_right</span>
+        </button>`;
+
+      document.getElementById("paginationControls").innerHTML = html;
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderQuestionsTable();
+    }
+
+    function applyFilters() {
+      currentPage = 1;
+      renderQuestionsTable();
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    categorySelect.addEventListener("change", applyFilters);
+
+
+    /* =========================================================
+       ADD: Add Question button
+       ========================================================= */
+    function openAddModal() {
+      document.getElementById("addQuestionForm").reset();
+      document.getElementById("addFieldQid").value = formatQid(nextQidNumber);
+      document.getElementById("addModalOverlay").classList.remove("hidden");
+      document.getElementById("addFieldQuestionEn").focus();
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModalOverlay").classList.add("hidden");
+    }
+
+    function handleAddSubmit(e) {
+      e.preventDefault();
+
+      const item = {
+        id: formatQid(nextQidNumber),
+        en: document.getElementById("addFieldQuestionEn").value.trim(),
+        category: document.getElementById("addFieldCategory").value,
+        scoringType: document.getElementById("addFieldScoringType").value,
+        lastUpdated: formatToday()
+      };
+      if (!item.en) return;
+
+      questionsStore[item.id] = item;
+      nextQidNumber++;
+
+      currentPage = Number.MAX_SAFE_INTEGER; // lompat ke halaman terakhir (dijepit saat render)
+      renderQuestionsTable();
+      closeAddModal();
+      showToast("Question " + item.id + " added successfully. Change logged in audit trail.");
+    }
+
+
+    /* =========================================================
+       EDIT: pencil icon
+       ========================================================= */
+    function triggerEdit(qid) {
+      const item = questionsStore[qid];
+      if (!item) return;
+      activeQid = qid;
+      document.getElementById("editFieldQid").value = item.id;
+      document.getElementById("editFieldQuestionEn").value = item.en;
+      document.getElementById("editFieldCategory").value = item.category;
+      document.getElementById("editFieldScoringType").value = item.scoringType;
+      document.getElementById("editModalOverlay").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModalOverlay").classList.add("hidden");
+    }
+
+    // Save Changes -> confirmation modal
+    function handleEditSubmit(e) {
+      e.preventDefault();
+      closeEditModal();
+      document.getElementById("confirmModalOverlay").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModalOverlay").classList.add("hidden");
+    }
+
+    // Confirm Update -> apply changes to store and re-render
+    function finalizeUpdate() {
+      const item = questionsStore[activeQid];
+      if (!item) { closeConfirmModal(); return; }
+
+      item.en = document.getElementById("editFieldQuestionEn").value.trim();
+      item.category = document.getElementById("editFieldCategory").value;
+      item.scoringType = document.getElementById("editFieldScoringType").value;
+      item.lastUpdated = formatToday();
+
+      closeConfirmModal();
+      renderQuestionsTable();
+      showToast("Question " + item.id + " updated successfully. Change logged in audit trail.");
+    }
+
+
+    /* =========================================================
+       DELETE: trash icon deletes immediately
+       ========================================================= */
+    function triggerDelete(qid) {
+      if (!questionsStore[qid]) return;
+
+      delete questionsStore[qid];
+      renderQuestionsTable();
+      showToast("Question " + qid + " deleted. Change logged in audit trail.");
+    }
+
+
+    /* =========================================================
+       ESC closes open modals
+       ========================================================= */
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAddModal();
+        closeEditModal();
+        closeConfirmModal();
+      }
+    });
+
+
+    /* =========================================================
+       INIT
+       ========================================================= */
+    renderQuestionsTable();
+  </script>
+
+</body>
+
+</html>

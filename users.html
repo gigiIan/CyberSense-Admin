@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+
+  <!-- Base Styles -->
+  <style>
+    @layer base {
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#f8f9ff",
+            "on-background": "#121c2a",
+            "surface": "#f8f9ff",
+            "surface-bright": "#f8f9ff",
+            "surface-dim": "#d0dbed",
+            "surface-variant": "#d9e3f6",
+            "surface-tint": "#455f87",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e6eeff",
+            "surface-container-high": "#dee9fc",
+            "surface-container-highest": "#d9e3f6",
+            "on-surface": "#121c2a",
+            "on-surface-variant": "#43474e",
+            "inverse-surface": "#27313f",
+            "inverse-on-surface": "#eaf1ff",
+            "inverse-primary": "#adc8f5",
+            "outline": "#74777f",
+            "outline-variant": "#c4c6cf",
+
+            "primary": "#022448",
+            "on-primary": "#ffffff",
+            "primary-container": "#1e3a5f",
+            "on-primary-container": "#8aa4cf",
+            "primary-fixed": "#d5e3ff",
+            "primary-fixed-dim": "#adc8f5",
+            "on-primary-fixed": "#001c3b",
+            "on-primary-fixed-variant": "#2d486d",
+
+            "secondary": "#505f7b",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#ceddfe",
+            "on-secondary-container": "#52617d",
+            "secondary-fixed": "#d6e3ff",
+            "secondary-fixed-dim": "#b7c7e7",
+            "on-secondary-fixed": "#0b1c34",
+            "on-secondary-fixed-variant": "#384762",
+
+            "tertiary": "#1e252a",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#343a40",
+            "on-tertiary-container": "#9da4ab",
+            "tertiary-fixed": "#dde3eb",
+            "tertiary-fixed-dim": "#c1c7cf",
+            "on-tertiary-fixed": "#161c22",
+            "on-tertiary-fixed-variant": "#41474e",
+
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2.5rem",
+            "margin-mobile": "1rem"
+          },
+          fontFamily: {
+            "display-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          fontSize: {
+            "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "display-lg-mobile": ["30px", { lineHeight: "38px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-lg-mobile": ["22px", { lineHeight: "30px", fontWeight: "600" }],
+            "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-background font-body-md text-on-surface">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#0B192C] text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+
+    <div class="flex flex-col">
+      <!-- Brand -->
+      <div class="px-space-md py-space-lg flex items-center gap-space-sm">
+        <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary-fixed text-[24px]">shield</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">CyberSense</span>
+          <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">ADMIN PANEL</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <div class="px-space-md pt-space-md pb-space-xs">
+        <span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider font-semibold">MAIN NAVIGATION</span>
+      </div>
+
+      <nav class="px-space-sm flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-semibold">
+        <a href="overview.html" data-path="overview"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Overview</span>
+        </a>
+
+        <a href="users.html" data-path="users" aria-current="page"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary font-semibold">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span>Users</span>
+        </a>
+
+        <a href="behavior_analytics.html" data-path="behavior-analytics"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+          <span>Behavior Analytics</span>
+        </a>
+
+        <a href="questions.html" data-path="questions"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">help_center</span>
+          <span>Questions</span>
+        </a>
+
+        <a href="recomendations_manage.html" data-path="recommendations"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span>Recommendations</span>
+        </a>
+
+        <a href="audit_log.html" data-path="audit-log"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span>Audit Log</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="p-space-sm flex flex-col gap-space-xs">
+      <nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-semibold">
+        <a href="profile.html" data-path="admin-profile"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+          <span>Admin Profile</span>
+        </a>
+
+        <a href="#" data-path="logout"
+           class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-secondary-fixed-dim hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span>Log Out</span>
+        </a>
+      </nav>
+    </div>
+
+  </aside>
+
+
+  <!-- ===================== PAGE WRAPPER ===================== -->
+  <div class="pl-64">
+
+    <!-- Top Bar -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+
+      <div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+        <span class="material-symbols-outlined text-primary text-[20px]">shield</span>
+        <span class="text-outline">/</span>
+        <span class="font-label-lg text-label-lg text-on-surface font-semibold">CyberSense Admin Portal</span>
+      </div>
+
+      <a href="profile.html" title="Admin Profile" aria-label="Buka Admin Profile" class="flex items-center gap-3 rounded-full hover:opacity-80 transition-opacity cursor-pointer">
+        <span class="text-sm font-semibold text-slate-800 leading-tight">Admin Security</span>
+        <div class="w-9 h-9 rounded-full bg-[#0d1f38] text-white flex items-center justify-center font-semibold text-xs ring-2 ring-slate-100">AS</div>
+      </a>
+
+    </header>
+
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="relative pt-16 w-full min-h-screen bg-surface-container-lowest">
+      <div class="flex flex-col w-full">
+        <div class="max-w-[1280px] w-full mx-auto px-space-lg py-space-xl flex flex-col gap-space-md">
+
+          <!-- 1. Page Header -->
+          <div class="flex flex-col gap-space-xs">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Users Management</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Manage registered CyberSense user accounts and monitor account status.</p>
+          </div>
+
+          <!-- 2. Summary Statistics Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+
+            <!-- Total Users -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-center justify-between transition-all hover:shadow-md">
+              <div class="flex flex-col gap-space-xs">
+                <span class="font-label-md text-label-md text-on-surface-variant font-medium">Total Users</span>
+                <span id="statTotalUsers" class="font-display-lg text-display-lg text-on-surface tracking-tight">2,845</span>
+                <span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">school</span> Registered user accounts
+                </span>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[24px]">group</span>
+              </div>
+            </div>
+
+            <!-- Active Users -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-center justify-between transition-all hover:shadow-md">
+              <div class="flex flex-col gap-space-xs">
+                <span class="font-label-md text-label-md text-on-surface-variant font-medium">Active Accounts</span>
+                <span id="statActiveUsers" class="font-display-lg text-display-lg text-on-surface tracking-tight">2,710</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span> Enabled accounts
+                </span>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-[#EBF6F0] flex items-center justify-center text-[#2F8F5B]">
+                <span class="material-symbols-outlined text-[24px]">verified_user</span>
+              </div>
+            </div>
+
+            <!-- Inactive Users -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-center justify-between transition-all hover:shadow-md">
+              <div class="flex flex-col gap-space-xs">
+                <span class="font-label-md text-label-md text-on-surface-variant font-medium">Inactive Accounts</span>
+                <span id="statInactiveUsers" class="font-display-lg text-display-lg text-on-surface tracking-tight">135</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#D9922B]"></span> Deactivated accounts
+                </span>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-[#FDF6EC] flex items-center justify-center text-[#D9922B]">
+                <span class="material-symbols-outlined text-[24px]">pause_circle</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 3 & 4. Filter Toolbar and Users Table -->
+          <div class="bg-surface-container-lowest rounded-xl shadow-sm flex flex-col overflow-hidden">
+
+            <!-- Toolbar -->
+            <div class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md bg-surface-container-low/50">
+
+              <!-- Search Field -->
+              <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span>
+                <input id="userSearchInput" type="text" placeholder="Search by name or email..."
+                       class="w-full h-[42px] pl-10 pr-4 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none transition-all placeholder:text-outline focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 shadow-sm">
+              </div>
+
+              <!-- Status Filter -->
+              <div class="flex items-center gap-space-sm">
+                <div class="relative">
+                  <select id="statusFilterSelect"
+                          class="h-[42px] appearance-none pl-3 pr-9 py-2 bg-surface-container-lowest text-on-surface font-label-lg text-label-lg rounded-lg outline-none cursor-pointer shadow-sm hover:bg-surface-container-low focus:ring-2 focus:ring-primary/20 transition-all">
+                    <option value="all">All Accounts (2,845)</option>
+                    <option value="Active">Active Accounts</option>
+                    <option value="Inactive">Inactive Accounts</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Users Table -->
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+                    <th scope="col" class="py-3.5 px-space-md font-semibold">User</th>
+                    <th scope="col" class="py-3.5 px-space-md font-semibold">Account Status</th>
+                    <th scope="col" class="py-3.5 px-space-md font-semibold">Registration Date</th>
+                    <th scope="col" class="py-3.5 px-space-md font-semibold">Last Login</th>
+                    <th scope="col" class="py-3.5 px-space-md font-semibold">Assessments</th>
+                    <th scope="col" class="py-3.5 px-space-md font-semibold text-right">Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="usersTableBody" class="divide-y divide-surface-container-low font-body-md text-body-md">
+
+                  <!-- Row 1: Sarah Jenkins -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="SJ" data-avatar-bg="bg-primary text-on-primary"
+                      data-email="sarah.jenkins@campus.ac.id" data-id="CS-USR-8821"
+                      data-login="Today, 11:20 AM" data-name="Sarah Jenkins"
+                      data-reg="14 Jan 2026" data-status="Active">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">SJ</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Sarah Jenkins</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">sarah.jenkins@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">14 Jan 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">Today, 11:20 AM</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 5 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Sarah Jenkins"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Michael Chen -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="MC" data-avatar-bg="bg-secondary-container text-on-secondary-container"
+                      data-email="m.chen@campus.ac.id" data-id="CS-USR-8822"
+                      data-login="Yesterday, 04:15 PM" data-name="Michael Chen"
+                      data-reg="20 Jan 2026" data-status="Active">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">MC</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Michael Chen</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">m.chen@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">20 Jan 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">Yesterday, 04:15 PM</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 3 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Michael Chen"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Amanda Rahma -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="AR" data-avatar-bg="bg-surface-container-high text-on-surface"
+                      data-email="amanda.rahma@student.ac.id" data-id="CS-USR-8823"
+                      data-login="18 Feb 2026" data-name="Amanda Rahma"
+                      data-reg="05 Dec 2025" data-status="Inactive">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">AR</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Amanda Rahma</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">amanda.rahma@student.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container text-on-surface-variant">
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        Inactive
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">05 Dec 2025</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">18 Feb 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-on-surface-variant">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 1 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Amanda Rahma"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: David K. Miller -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="DM" data-avatar-bg="bg-primary-container text-on-primary"
+                      data-email="david.miller@campus.ac.id" data-id="CS-USR-8824"
+                      data-login="Today, 08:30 AM" data-name="David K. Miller"
+                      data-reg="18 Feb 2026" data-status="Active">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">DM</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">David K. Miller</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">david.miller@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">18 Feb 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">Today, 08:30 AM</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 6 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for David K. Miller"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: Rian Hidayat -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="RH" data-avatar-bg="bg-secondary-fixed text-on-secondary-fixed"
+                      data-email="rian.hidayat@campus.ac.id" data-id="CS-USR-8825"
+                      data-login="10 Mar 2026, 02:28 PM" data-name="Rian Hidayat"
+                      data-reg="15 Jan 2026" data-status="Active">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">RH</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Rian Hidayat</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">rian.hidayat@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">15 Jan 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">10 Mar 2026, 02:28 PM</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-secondary-container text-on-secondary-container">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 4 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Rian Hidayat"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6: Nadia Salsabila -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="NS" data-avatar-bg="bg-surface-container-highest text-on-surface-variant"
+                      data-email="nadia.salsabila@campus.ac.id" data-id="CS-USR-8826"
+                      data-login="Never logged in" data-name="Nadia Salsabila"
+                      data-reg="10 Nov 2025" data-status="Inactive">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">NS</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Nadia Salsabila</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">nadia.salsabila@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container text-on-surface-variant">
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        Inactive
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">10 Nov 2025</td>
+                    <td class="py-4 px-space-md whitespace-nowrap italic text-outline font-body-sm text-body-sm">Never logged in</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-medium bg-surface-container text-outline">
+                          <span class="material-symbols-outlined text-[15px]">pending</span> None
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Nadia Salsabila"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 7: Kevin O'Connor -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="KO" data-avatar-bg="bg-secondary text-on-secondary"
+                      data-email="kevin.oc@campus.ac.id" data-id="CS-USR-8827"
+                      data-login="12 Mar 2026, 09:14 AM" data-name="Kevin O'Connor"
+                      data-reg="02 Feb 2026" data-status="Active">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">KO</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Kevin O'Connor</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">kevin.oc@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">02 Feb 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">12 Mar 2026, 09:14 AM</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 2 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Kevin O'Connor"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 8: Budi Santoso -->
+                  <tr class="user-row hover:bg-surface-container-low/40 transition-colors"
+                      data-avatar="BS" data-avatar-bg="bg-primary-fixed-dim text-on-primary-fixed"
+                      data-email="budi.santoso@campus.ac.id" data-id="CS-USR-8828"
+                      data-login="11 Mar 2026, 05:40 PM" data-name="Budi Santoso"
+                      data-reg="28 Jan 2026" data-status="Active">
+                    <td class="py-4 px-space-md">
+                      <div class="flex items-center gap-space-sm min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">BS</div>
+                        <div class="flex flex-col min-w-0">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Budi Santoso</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">budi.santoso@campus.ac.id</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                        Active
+                      </span>
+                    </td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">28 Jan 2026</td>
+                    <td class="py-4 px-space-md whitespace-nowrap text-on-surface font-body-sm text-body-sm">11 Mar 2026, 05:40 PM</td>
+                    <td class="py-4 px-space-md whitespace-nowrap">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                          <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 4 Completed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-space-md text-right whitespace-nowrap">
+                      <button type="button" aria-label="Actions for Budi Santoso"
+                              class="action-menu-btn w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 6. Pagination Footer -->
+            <div class="px-space-md py-space-sm bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+              <span id="paginationSummary" class="font-body-sm text-body-sm text-on-surface-variant">
+                Showing <span class="font-semibold text-on-surface">1</span>-<span class="font-semibold text-on-surface">8</span> of <span class="font-semibold text-on-surface">2,845</span> users
+              </span>
+
+              <div class="flex items-center gap-1">
+                <button type="button" disabled
+                        class="h-8 px-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+                <button type="button"
+                        class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center">1</button>
+                <button type="button"
+                        class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center">2</button>
+                <button type="button"
+                        class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center">3</button>
+                <span class="w-6 text-center text-outline font-label-md text-label-md select-none">...</span>
+                <button type="button"
+                        class="w-9 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center">356</button>
+                <button type="button"
+                        class="h-8 px-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ===================== ACTION DROPDOWN ===================== -->
+        <!-- Floating context menu (position: fixed, anchored to the clicked button) -->
+        <div id="actionDropdownMenu"
+             class="fixed hidden z-[60] bg-surface-container-lowest rounded-xl shadow-xl w-64 py-2 border border-surface-container flex-col text-left">
+
+          <div class="px-space-md py-1 border-b border-surface-container-low mb-1">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">User Actions</span>
+          </div>
+
+          <button id="menuActionDetails" type="button"
+                  class="w-full px-space-md py-2 text-left font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low flex items-center gap-space-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-secondary">account_circle</span>
+            <span>Account Details</span>
+          </button>
+
+          <button id="menuActionAssessmentHistory" type="button"
+                  class="w-full px-space-md py-2.5 text-left font-label-lg text-label-lg text-primary hover:bg-surface-container-low flex items-center justify-between transition-colors">
+            <div class="flex items-center gap-space-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary">history_edu</span>
+              <span class="font-semibold">Assessment History</span>
+            </div>
+            <span id="menuCompletedBadge" class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-primary text-on-primary">4</span>
+          </button>
+
+          <div class="my-1.5 border-t border-surface-container-low"></div>
+
+          <button id="menuActionToggleStatus" type="button"
+                  class="w-full px-space-md py-2 text-left font-label-lg text-label-lg flex items-center gap-space-sm transition-colors">
+            <span id="menuToggleIcon" class="material-symbols-outlined text-[18px]">block</span>
+            <span id="menuToggleLabel">Deactivate Account</span>
+          </button>
+
+        </div>
+
+
+        <!-- ===================== MODALS ===================== -->
+
+        <!-- Modal 1: Account Details -->
+        <div id="viewDetailsModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+          <div class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[24px]">badge</span>
+                </div>
+                <div class="flex flex-col">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Account Details</h3>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">User profile and cybersecurity access metadata</span>
+                </div>
+              </div>
+              <button type="button" data-modal="viewDetailsModal"
+                      class="modal-close-btn w-9 h-9 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+
+              <!-- Identity Summary -->
+              <div class="flex items-center gap-space-md p-4 rounded-xl bg-surface-container-low border border-surface-container">
+                <div id="modalAvatar" class="w-14 h-14 rounded-full flex items-center justify-center font-headline-sm text-headline-sm font-semibold flex-shrink-0 shadow-sm">SJ</div>
+                <div class="flex flex-col min-w-0">
+                  <span id="modalFullName" class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Sarah Jenkins</span>
+                  <span id="modalEmail" class="font-body-sm text-body-sm text-on-surface-variant truncate">sarah.jenkins@campus.ac.id</span>
+                </div>
+              </div>
+
+              <!-- Account Attributes -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div class="flex flex-col gap-1 p-3.5 rounded-xl bg-surface-container-lowest border border-slate-200/80">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">User ID</span>
+                  <span id="modalUserId" class="font-label-lg text-label-lg text-on-surface font-semibold font-mono">CS-USR-8821</span>
+                </div>
+
+                <div class="flex flex-col gap-1 p-3.5 rounded-xl bg-surface-container-lowest border border-slate-200/80">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Account Status</span>
+                  <div id="modalStatusBadge" class="pt-0.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+                      Active
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1 p-3.5 rounded-xl bg-surface-container-lowest border border-slate-200/80">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Registration Date</span>
+                  <span id="modalRegDate" class="font-label-lg text-label-lg text-on-surface font-medium">14 Jan 2026</span>
+                </div>
+
+                <div class="flex flex-col gap-1 p-3.5 rounded-xl bg-surface-container-lowest border border-slate-200/80">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Last Login</span>
+                  <span id="modalLastLogin" class="font-label-lg text-label-lg text-on-surface font-medium">Today, 11:20 AM</span>
+                </div>
+
+                <div class="flex flex-col gap-1.5 p-3.5 rounded-xl bg-surface-container-lowest border border-slate-200/80 sm:col-span-2">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Completed Assessments</span>
+                  <div id="modalAssessmentsSummary" class="pt-0.5">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                      <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> 5 Completed
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end items-center shrink-0">
+              <button type="button" data-modal="viewDetailsModal"
+                      class="modal-close-btn px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-medium hover:bg-primary-container transition-colors shadow-sm">
+                Close
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Modal 2: Assessment History (chronological ascending) -->
+        <div id="assessmentHistoryModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+          <div class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[24px]">history_edu</span>
+                </div>
+                <div class="flex flex-col">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Assessment History</h3>
+                  <span id="historyModalSubtitle" class="font-label-sm text-label-sm text-on-surface-variant">Completed attempts for Rian Hidayat</span>
+                </div>
+              </div>
+              <button type="button" data-modal="assessmentHistoryModal"
+                      class="modal-close-btn w-9 h-9 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+
+              <!-- Summary Cards -->
+              <div id="historySummaryCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Total Completed</span>
+                    <span id="historyTotalCount" class="font-display-lg text-headline-lg text-primary font-bold mt-1">4 Completed</span>
+                  </div>
+                  <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[24px]">fact_check</span>
+                  </div>
+                </div>
+
+                <div id="historyLatestScoreCard" class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Latest Score</span>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span id="historyLatestScore" class="font-display-lg text-headline-lg font-bold text-on-surface">68.9%</span>
+                      <span id="historyLatestBadge" class="px-2.5 py-0.5 rounded-full text-label-sm font-semibold">Medium Risk</span>
+                    </div>
+                  </div>
+                  <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined text-[24px]">trending_up</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- History Table -->
+              <div id="historyTableContainer" class="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                <table class="w-full text-left font-body-sm text-body-sm">
+                  <thead class="bg-surface-container-low text-on-surface-variant font-label-sm uppercase font-semibold">
+                    <tr class="border-b border-slate-200">
+                      <th class="py-3 px-4">Attempt / Completion Date</th>
+                      <th class="py-3 px-4">Overall Score</th>
+                      <th class="py-3 px-4">Risk Classification</th>
+                      <th class="py-3 px-4 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTableBody" class="divide-y divide-slate-100">
+                    <!-- Chronologically populated: Attempt 1 at top, latest attempt at bottom -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty State -->
+              <div id="historyEmptyState" class="hidden flex-col items-center justify-center py-12 text-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center text-outline">
+                  <span class="material-symbols-outlined text-[32px]">assignment_late</span>
+                </div>
+                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">No Completed Assessments</span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">This user has not completed any cybersecurity assessment sessions yet.</p>
+              </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center shrink-0">
+              <span id="historyRecordSummary" class="font-label-sm text-label-sm text-on-surface-variant">Showing 4 assessment records (Attempt 1 to 4)</span>
+              <button type="button" data-modal="assessmentHistoryModal"
+                      class="modal-close-btn px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-medium hover:bg-primary-container transition-colors shadow-sm">
+                Close
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Modal 3: Assessment Detail Drill-Down -->
+        <div id="assessmentDetailModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+          <div class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <button id="detailBackToHistoryBtn" type="button" title="Back to history"
+                        class="w-9 h-9 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </button>
+                <div class="flex flex-col">
+                  <h3 id="detailAttemptTitle" class="font-headline-sm text-headline-sm text-on-surface font-semibold">Assessment Detail – Attempt 1</h3>
+                  <span id="detailModalSubtitle" class="font-label-sm text-label-sm text-on-surface-variant">18 Jan 2026, 11:30 WIB</span>
+                </div>
+              </div>
+              <button type="button" data-modal="assessmentDetailModal"
+                      class="modal-close-btn w-9 h-9 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+
+              <!-- Overall Score Highlight -->
+              <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Overall Cybersecurity Score</span>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span id="detailOverallScore" class="font-display-lg text-display-lg font-bold text-primary">68.9%</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant">/ 100%</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Risk Classification</span>
+                  <span id="detailRiskBadge" class="px-3 py-1 rounded-full text-label-sm font-semibold">Medium Risk (Risiko Sedang)</span>
+                </div>
+              </div>
+
+              <!-- Category Breakdown -->
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Cybersecurity Category Scores</span>
+                  <span class="font-label-sm text-label-sm text-outline">6 Categories Evaluated</span>
+                </div>
+                <div id="detailCategoriesList" class="flex flex-col gap-3">
+                  <!-- 6 cybersecurity categories generated dynamically -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center shrink-0">
+              <button id="detailBackBottomBtn" type="button"
+                      class="px-4 py-2.5 rounded-xl text-primary font-label-lg text-label-lg font-medium hover:bg-surface-container transition-colors flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Back to Assessment History
+              </button>
+              <button type="button" data-modal="assessmentDetailModal"
+                      class="modal-close-btn px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-medium hover:bg-primary-container transition-colors shadow-sm">
+                Close
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Modal 4: Status Toggle Confirmation -->
+        <div id="confirmToggleModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+          <div class="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <div id="confirmIconWrapper" class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span id="confirmIcon" class="material-symbols-outlined text-[22px]">warning</span>
+                </div>
+                <div class="flex flex-col">
+                  <h3 id="confirmModalTitle" class="font-headline-sm text-headline-sm text-on-surface font-semibold">Deactivate User Account</h3>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Account status configuration confirmation</span>
+                </div>
+              </div>
+              <button type="button" data-modal="confirmToggleModal"
+                      class="modal-close-btn w-9 h-9 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-4 flex-1">
+              <p id="confirmModalBody" class="font-body-md text-body-md text-on-surface-variant">Are you sure you want to deactivate Sarah Jenkins's account? The user will temporarily be unable to access CyberSense assessments until reactivated.</p>
+              <div id="confirmUserSummary" class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-1">
+                <span id="confirmUserName" class="font-headline-sm text-headline-sm text-on-surface font-semibold">Sarah Jenkins</span>
+                <span id="confirmUserEmail" class="font-body-sm text-body-sm text-on-surface-variant">sarah.jenkins@campus.ac.id</span>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end items-center gap-3 shrink-0">
+              <button id="confirmCancelBtn" type="button"
+                      class="px-5 py-2.5 rounded-xl font-label-lg text-label-lg font-medium text-secondary hover:bg-surface-container transition-colors">
+                Cancel
+              </button>
+              <button id="confirmActionBtn" type="button"
+                      class="px-5 py-2.5 rounded-xl font-label-lg text-label-lg font-medium text-on-primary transition-colors shadow-sm">Deactivate</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    (function initUsersManagementApp() {
+
+      /* =========================================================
+         DATA
+         Master user assessments database in STRICT ASCENDING
+         CHRONOLOGICAL ORDER:
+         Index 0 = Attempt 1 (oldest), last index = latest attempt
+         ========================================================= */
+      const assessmentsData = {
+
+        'sarah.jenkins@campus.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '15 Jan 2026, 10:00 WIB',
+            score: 64.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 60 },
+              { name: 'Password Security', score: 75 },
+              { name: 'Phishing Awareness', score: 60 },
+              { name: 'Social Engineering', score: 58 },
+              { name: 'Data Protection', score: 66 },
+              { name: 'Device Security', score: 65 }
+            ]
+          },
+          {
+            attemptNumber: 2,
+            date: '28 Jan 2026, 16:45 WIB',
+            score: 71.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 70 },
+              { name: 'Password Security', score: 80 },
+              { name: 'Phishing Awareness', score: 68 },
+              { name: 'Social Engineering', score: 65 },
+              { name: 'Data Protection', score: 73 },
+              { name: 'Device Security', score: 70 }
+            ]
+          },
+          {
+            attemptNumber: 3,
+            date: '10 Feb 2026, 09:30 WIB',
+            score: 76.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 78 },
+              { name: 'Password Security', score: 85 },
+              { name: 'Phishing Awareness', score: 72 },
+              { name: 'Social Engineering', score: 70 },
+              { name: 'Data Protection', score: 78 },
+              { name: 'Device Security', score: 76 }
+            ]
+          },
+          {
+            attemptNumber: 4,
+            date: '25 Feb 2026, 14:15 WIB',
+            score: 82.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 85 },
+              { name: 'Password Security', score: 90 },
+              { name: 'Phishing Awareness', score: 80 },
+              { name: 'Social Engineering', score: 75 },
+              { name: 'Data Protection', score: 82 },
+              { name: 'Device Security', score: 80 }
+            ]
+          },
+          {
+            attemptNumber: 5,
+            date: '12 Mar 2026, 11:20 WIB',
+            score: 88.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 90 },
+              { name: 'Password Security', score: 95 },
+              { name: 'Phishing Awareness', score: 85 },
+              { name: 'Social Engineering', score: 82 },
+              { name: 'Data Protection', score: 89 },
+              { name: 'Device Security', score: 90 }
+            ]
+          }
+        ],
+
+        'm.chen@campus.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '22 Jan 2026, 11:10 WIB',
+            score: 61.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 60 },
+              { name: 'Password Security', score: 70 },
+              { name: 'Phishing Awareness', score: 58 },
+              { name: 'Social Engineering', score: 55 },
+              { name: 'Data Protection', score: 62 },
+              { name: 'Device Security', score: 64 }
+            ]
+          },
+          {
+            attemptNumber: 2,
+            date: '18 Feb 2026, 13:40 WIB',
+            score: 69.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 72 },
+              { name: 'Password Security', score: 78 },
+              { name: 'Phishing Awareness', score: 65 },
+              { name: 'Social Engineering', score: 62 },
+              { name: 'Data Protection', score: 68 },
+              { name: 'Device Security', score: 69 }
+            ]
+          },
+          {
+            attemptNumber: 3,
+            date: '11 Mar 2026, 16:15 WIB',
+            score: 75.2,
+            categories: [
+              { name: 'Wi-Fi Security', score: 80 },
+              { name: 'Password Security', score: 85 },
+              { name: 'Phishing Awareness', score: 70 },
+              { name: 'Social Engineering', score: 68 },
+              { name: 'Data Protection', score: 74 },
+              { name: 'Device Security', score: 74 }
+            ]
+          }
+        ],
+
+        'amanda.rahma@student.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '18 Feb 2026, 10:20 WIB',
+            score: 54.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 50 },
+              { name: 'Password Security', score: 65 },
+              { name: 'Phishing Awareness', score: 48 },
+              { name: 'Social Engineering', score: 45 },
+              { name: 'Data Protection', score: 58 },
+              { name: 'Device Security', score: 58 }
+            ]
+          }
+        ],
+
+        'david.miller@campus.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '19 Jan 2026, 13:45 WIB',
+            score: 62.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 60 },
+              { name: 'Password Security', score: 72 },
+              { name: 'Phishing Awareness', score: 58 },
+              { name: 'Social Engineering', score: 56 },
+              { name: 'Data Protection', score: 64 },
+              { name: 'Device Security', score: 62 }
+            ]
+          },
+          {
+            attemptNumber: 2,
+            date: '29 Jan 2026, 09:15 WIB',
+            score: 69.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 68 },
+              { name: 'Password Security', score: 78 },
+              { name: 'Phishing Awareness', score: 66 },
+              { name: 'Social Engineering', score: 64 },
+              { name: 'Data Protection', score: 71 },
+              { name: 'Device Security', score: 70 }
+            ]
+          },
+          {
+            attemptNumber: 3,
+            date: '10 Feb 2026, 11:20 WIB',
+            score: 75.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 74 },
+              { name: 'Password Security', score: 82 },
+              { name: 'Phishing Awareness', score: 72 },
+              { name: 'Social Engineering', score: 70 },
+              { name: 'Data Protection', score: 76 },
+              { name: 'Device Security', score: 76 }
+            ]
+          },
+          {
+            attemptNumber: 4,
+            date: '20 Feb 2026, 15:30 WIB',
+            score: 81.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 82 },
+              { name: 'Password Security', score: 88 },
+              { name: 'Phishing Awareness', score: 80 },
+              { name: 'Social Engineering', score: 76 },
+              { name: 'Data Protection', score: 81 },
+              { name: 'Device Security', score: 82 }
+            ]
+          },
+          {
+            attemptNumber: 5,
+            date: '02 Mar 2026, 14:00 WIB',
+            score: 87.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 88 },
+              { name: 'Password Security', score: 92 },
+              { name: 'Phishing Awareness', score: 85 },
+              { name: 'Social Engineering', score: 84 },
+              { name: 'Data Protection', score: 86 },
+              { name: 'Device Security', score: 87 }
+            ]
+          },
+          {
+            attemptNumber: 6,
+            date: '12 Mar 2026, 08:30 WIB',
+            score: 91.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 94 },
+              { name: 'Password Security', score: 98 },
+              { name: 'Phishing Awareness', score: 90 },
+              { name: 'Social Engineering', score: 88 },
+              { name: 'Data Protection', score: 90 },
+              { name: 'Device Security', score: 90 }
+            ]
+          }
+        ],
+
+        'rian.hidayat@campus.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '18 Jan 2026, 11:30 WIB',
+            score: 54.7,
+            categories: [
+              { name: 'Wi-Fi Security', score: 48 },
+              { name: 'Password Security', score: 68 },
+              { name: 'Phishing Awareness', score: 50 },
+              { name: 'Social Engineering', score: 49 },
+              { name: 'Data Protection', score: 55 },
+              { name: 'Device Security', score: 58 }
+            ]
+          },
+          {
+            attemptNumber: 2,
+            date: '08 Feb 2026, 15:45 WIB',
+            score: 58.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 52 },
+              { name: 'Password Security', score: 70 },
+              { name: 'Phishing Awareness', score: 55 },
+              { name: 'Social Engineering', score: 52 },
+              { name: 'Data Protection', score: 58 },
+              { name: 'Device Security', score: 61 }
+            ]
+          },
+          {
+            attemptNumber: 3,
+            date: '24 Feb 2026, 09:12 WIB',
+            score: 60.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 58 },
+              { name: 'Password Security', score: 74 },
+              { name: 'Phishing Awareness', score: 60 },
+              { name: 'Social Engineering', score: 55 },
+              { name: 'Data Protection', score: 59 },
+              { name: 'Device Security', score: 57 }
+            ]
+          },
+          {
+            attemptNumber: 4,
+            date: '10 Mar 2026, 14:28 WIB',
+            score: 68.9,
+            categories: [
+              { name: 'Wi-Fi Security', score: 65 },
+              { name: 'Password Security', score: 82 },
+              { name: 'Phishing Awareness', score: 70 },
+              { name: 'Social Engineering', score: 62 },
+              { name: 'Data Protection', score: 66 },
+              { name: 'Device Security', score: 68 }
+            ]
+          }
+        ],
+
+        'nadia.salsabila@campus.ac.id': [],
+
+        'kevin.oc@campus.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '15 Feb 2026, 14:00 WIB',
+            score: 72.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 70 },
+              { name: 'Password Security', score: 82 },
+              { name: 'Phishing Awareness', score: 70 },
+              { name: 'Social Engineering', score: 68 },
+              { name: 'Data Protection', score: 71 },
+              { name: 'Device Security', score: 71 }
+            ]
+          },
+          {
+            attemptNumber: 2,
+            date: '12 Mar 2026, 09:14 WIB',
+            score: 83.4,
+            categories: [
+              { name: 'Wi-Fi Security', score: 85 },
+              { name: 'Password Security', score: 92 },
+              { name: 'Phishing Awareness', score: 80 },
+              { name: 'Social Engineering', score: 78 },
+              { name: 'Data Protection', score: 82 },
+              { name: 'Device Security', score: 83 }
+            ]
+          }
+        ],
+
+        'budi.santoso@campus.ac.id': [
+          {
+            attemptNumber: 1,
+            date: '30 Jan 2026, 11:00 WIB',
+            score: 59.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 55 },
+              { name: 'Password Security', score: 70 },
+              { name: 'Phishing Awareness', score: 56 },
+              { name: 'Social Engineering', score: 52 },
+              { name: 'Data Protection', score: 60 },
+              { name: 'Device Security', score: 64 }
+            ]
+          },
+          {
+            attemptNumber: 2,
+            date: '12 Feb 2026, 14:20 WIB',
+            score: 65.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 64 },
+              { name: 'Password Security', score: 75 },
+              { name: 'Phishing Awareness', score: 62 },
+              { name: 'Social Engineering', score: 60 },
+              { name: 'Data Protection', score: 64 },
+              { name: 'Device Security', score: 65 }
+            ]
+          },
+          {
+            attemptNumber: 3,
+            date: '26 Feb 2026, 10:15 WIB',
+            score: 71.0,
+            categories: [
+              { name: 'Wi-Fi Security', score: 72 },
+              { name: 'Password Security', score: 80 },
+              { name: 'Phishing Awareness', score: 68 },
+              { name: 'Social Engineering', score: 65 },
+              { name: 'Data Protection', score: 70 },
+              { name: 'Device Security', score: 71 }
+            ]
+          },
+          {
+            attemptNumber: 4,
+            date: '11 Mar 2026, 17:40 WIB',
+            score: 78.5,
+            categories: [
+              { name: 'Wi-Fi Security', score: 80 },
+              { name: 'Password Security', score: 88 },
+              { name: 'Phishing Awareness', score: 75 },
+              { name: 'Social Engineering', score: 72 },
+              { name: 'Data Protection', score: 78 },
+              { name: 'Device Security', score: 78 }
+            ]
+          }
+        ]
+
+      };
+
+
+      /* =========================================================
+         RISK / COLOR HELPERS
+         ========================================================= */
+      function getRiskInfo(score) {
+        if (score >= 80) {
+          return {
+            label: 'Low Risk',
+            subLabel: 'Risiko Rendah',
+            fullLabel: 'Low Risk (80–100%)',
+            badgeClass: 'bg-[#EBF6F0] text-[#2F8F5B]',
+            colorClass: 'text-[#2F8F5B]',
+            barColor: 'bg-[#2F8F5B]'
+          };
+        } else if (score >= 60) {
+          return {
+            label: 'Medium Risk',
+            subLabel: 'Risiko Sedang',
+            fullLabel: 'Medium Risk (60–79%)',
+            badgeClass: 'bg-[#FDF6EC] text-[#D9922B]',
+            colorClass: 'text-[#D9922B]',
+            barColor: 'bg-[#D9922B]'
+          };
+        } else {
+          return {
+            label: 'High Risk',
+            subLabel: 'Risiko Tinggi',
+            fullLabel: 'High Risk (<60%)',
+            badgeClass: 'bg-[#FDF0EE] text-[#BA1A1A]',
+            colorClass: 'text-[#BA1A1A]',
+            barColor: 'bg-[#BA1A1A]'
+          };
+        }
+      }
+
+      function getCategoryProgressColor(score) {
+        if (score >= 70) return 'bg-[#2F8F5B]';
+        if (score >= 50) return 'bg-[#D9922B]';
+        return 'bg-[#BA1A1A]';
+      }
+
+
+      /* =========================================================
+         DOM ELEMENTS
+         ========================================================= */
+      const dropdownMenu = document.getElementById('actionDropdownMenu');
+      const viewDetailsModal = document.getElementById('viewDetailsModal');
+      const assessmentHistoryModal = document.getElementById('assessmentHistoryModal');
+      const assessmentDetailModal = document.getElementById('assessmentDetailModal');
+      const confirmToggleModal = document.getElementById('confirmToggleModal');
+      const searchInput = document.getElementById('userSearchInput');
+      const statusFilterSelect = document.getElementById('statusFilterSelect');
+
+
+      /* =========================================================
+         MODAL HELPERS (with body scroll lock)
+         ========================================================= */
+      function lockBodyScroll() {
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function checkAndUnlockBodyScroll() {
+        const anyOpen = [viewDetailsModal, assessmentHistoryModal, assessmentDetailModal, confirmToggleModal].some(
+          m => !m.classList.contains('hidden')
+        );
+        if (!anyOpen) {
+          document.body.classList.remove('overflow-hidden');
+        }
+      }
+
+      function showModal(modalEl) {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+        lockBodyScroll();
+      }
+
+      function hideModal(modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        checkAndUnlockBodyScroll();
+      }
+
+
+      /* =========================================================
+         STATE
+         ========================================================= */
+      let activeRowElement = null;
+      let activeUserData = null;
+      let currentSelectedAttempt = null;
+
+
+      /* =========================================================
+         ACTION DROPDOWN
+         ========================================================= */
+      function closeDropdown() {
+        dropdownMenu.classList.add('hidden');
+        dropdownMenu.classList.remove('flex');
+      }
+
+      // Attach click to all 3-dot buttons
+      function attachDropdownTriggers() {
+        document.querySelectorAll('.action-menu-btn').forEach(button => {
+          button.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const row = button.closest('.user-row');
+            activeRowElement = row;
+
+            const email = row.getAttribute('data-email');
+            const attempts = assessmentsData[email] || [];
+
+            activeUserData = {
+              name: row.getAttribute('data-name'),
+              email: email,
+              id: row.getAttribute('data-id') || 'CS-USR-' + Math.floor(1000 + Math.random() * 9000),
+              status: row.getAttribute('data-status'),
+              regDate: row.getAttribute('data-reg'),
+              lastLogin: row.getAttribute('data-login'),
+              avatar: row.getAttribute('data-avatar'),
+              avatarBg: row.getAttribute('data-avatar-bg'),
+              attemptsCount: attempts.length
+            };
+
+            // Setup toggle item text/icon in dropdown
+            const toggleLabel = document.getElementById('menuToggleLabel');
+            const toggleIcon = document.getElementById('menuToggleIcon');
+            const toggleBtn = document.getElementById('menuActionToggleStatus');
+
+            if (activeUserData.status === 'Active') {
+              toggleLabel.textContent = 'Deactivate Account';
+              toggleLabel.className = 'text-error font-medium';
+              toggleIcon.textContent = 'block';
+              toggleIcon.className = 'material-symbols-outlined text-[18px] text-error';
+              toggleBtn.className = 'w-full px-space-md py-2 text-left font-label-lg text-label-lg hover:bg-error-container/30 flex items-center gap-space-sm transition-colors text-error';
+            } else {
+              toggleLabel.textContent = 'Activate Account';
+              toggleLabel.className = 'text-[#2F8F5B] font-medium';
+              toggleIcon.textContent = 'check_circle';
+              toggleIcon.className = 'material-symbols-outlined text-[18px] text-[#2F8F5B]';
+              toggleBtn.className = 'w-full px-space-md py-2 text-left font-label-lg text-label-lg hover:bg-[#EBF6F0] flex items-center gap-space-sm transition-colors text-[#2F8F5B]';
+            }
+
+            // Badge count for assessments in dropdown
+            const badgeEl = document.getElementById('menuCompletedBadge');
+            badgeEl.textContent = activeUserData.attemptsCount;
+            if (activeUserData.attemptsCount === 0) {
+              badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-outline';
+            } else {
+              badgeEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-primary text-on-primary';
+            }
+
+            // Tampilkan dulu agar tinggi menu yang sebenarnya bisa diukur
+            dropdownMenu.classList.remove('hidden');
+            dropdownMenu.classList.add('flex');
+
+            // Anchor dropdown ke tombol 3 titik.
+            // PENTING: menu memakai position: fixed, jadi cukup pakai koordinat
+            // viewport dari getBoundingClientRect() (JANGAN tambah window.scrollY).
+            const rect = button.getBoundingClientRect();
+            const menuWidth = dropdownMenu.offsetWidth || 256;
+            const menuHeight = dropdownMenu.offsetHeight || 160;
+
+            const leftPos = Math.max(16, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 16));
+            const spaceBelow = window.innerHeight - rect.bottom;
+
+            let topPos;
+            if (spaceBelow < menuHeight + 8 && rect.top > menuHeight) {
+              topPos = rect.top - menuHeight - 4;   // buka ke atas
+            } else {
+              topPos = rect.bottom + 4;             // buka ke bawah
+            }
+
+            dropdownMenu.style.top = `${topPos}px`;
+            dropdownMenu.style.left = `${leftPos}px`;
+          });
+        });
+      }
+      attachDropdownTriggers();
+
+      // Tutup dropdown saat klik di luar, scroll, atau resize
+      window.addEventListener('click', closeDropdown);
+      window.addEventListener('scroll', closeDropdown, true); // true = tangkap scroll dari container mana pun
+      window.addEventListener('resize', closeDropdown);
+
+      dropdownMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+
+      /* =========================================================
+         1. ACCOUNT DETAILS
+         ========================================================= */
+      document.getElementById('menuActionDetails').addEventListener('click', () => {
+        closeDropdown();
+        if (!activeUserData) return;
+
+        document.getElementById('modalFullName').textContent = activeUserData.name;
+        document.getElementById('modalEmail').textContent = activeUserData.email;
+        document.getElementById('modalUserId').textContent = activeUserData.id;
+        document.getElementById('modalRegDate').textContent = activeUserData.regDate;
+        document.getElementById('modalLastLogin').textContent = activeUserData.lastLogin;
+
+        const avatarEl = document.getElementById('modalAvatar');
+        avatarEl.textContent = activeUserData.avatar;
+        avatarEl.className = `w-14 h-14 rounded-full flex items-center justify-center font-headline-sm text-headline-sm font-semibold flex-shrink-0 shadow-sm ${activeUserData.avatarBg}`;
+
+        const statusBadgeContainer = document.getElementById('modalStatusBadge');
+        if (activeUserData.status === 'Active') {
+          statusBadgeContainer.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+              Active
+            </span>
+          `;
+        } else {
+          statusBadgeContainer.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container text-on-surface-variant">
+              <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+              Inactive
+            </span>
+          `;
+        }
+
+        const assessmentsSummary = document.getElementById('modalAssessmentsSummary');
+        if (activeUserData.attemptsCount > 0) {
+          assessmentsSummary.innerHTML = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+              <span class="material-symbols-outlined text-[15px]">assignment_turned_in</span> ${activeUserData.attemptsCount} Completed
+            </span>
+          `;
+        } else {
+          assessmentsSummary.innerHTML = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container text-outline">
+              <span class="material-symbols-outlined text-[15px]">pending</span> None Completed
+            </span>
+          `;
+        }
+
+        showModal(viewDetailsModal);
+      });
+
+
+      /* =========================================================
+         2. ASSESSMENT HISTORY (strict chronological ascending)
+         ========================================================= */
+      document.getElementById('menuActionAssessmentHistory').addEventListener('click', () => {
+        closeDropdown();
+        if (!activeUserData) return;
+
+        renderAssessmentHistoryModal(activeUserData);
+        showModal(assessmentHistoryModal);
+      });
+
+      function renderAssessmentHistoryModal(user) {
+        document.getElementById('historyModalSubtitle').textContent = `Completed attempts for ${user.name}`;
+        const attempts = assessmentsData[user.email] || [];
+        const totalCountEl = document.getElementById('historyTotalCount');
+        const latestScoreEl = document.getElementById('historyLatestScore');
+        const latestBadgeEl = document.getElementById('historyLatestBadge');
+        const tableBody = document.getElementById('historyTableBody');
+        const tableContainer = document.getElementById('historyTableContainer');
+        const emptyState = document.getElementById('historyEmptyState');
+        const summaryText = document.getElementById('historyRecordSummary');
+
+        totalCountEl.textContent = `${attempts.length} Completed`;
+
+        if (attempts.length === 0) {
+          tableContainer.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          latestScoreEl.textContent = '—';
+          latestBadgeEl.textContent = 'No Data';
+          latestBadgeEl.className = 'px-2 py-0.5 rounded-full text-label-sm font-semibold bg-surface-container text-outline';
+          summaryText.textContent = 'Showing 0 completed assessment records';
+          return;
+        }
+
+        tableContainer.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+
+        // Latest attempt is the FINAL attempt in the ascending chronological sequence
+        const latest = attempts[attempts.length - 1];
+        const latestRisk = getRiskInfo(latest.score);
+        latestScoreEl.textContent = `${latest.score.toFixed(1)}%`;
+        latestBadgeEl.textContent = `${latestRisk.label} (${latestRisk.subLabel})`;
+        latestBadgeEl.className = `px-2.5 py-0.5 rounded-full text-label-sm font-semibold ${latestRisk.badgeClass}`;
+
+        summaryText.textContent = `Showing ${attempts.length} assessment record${attempts.length > 1 ? 's' : ''} (Attempt 1 to Attempt ${attempts.length})`;
+
+        // Render strictly in ASCENDING CHRONOLOGICAL ORDER: Attempt 1 at top
+        tableBody.innerHTML = '';
+        attempts.forEach((att, idx) => {
+          const attemptNum = idx + 1;
+          const risk = getRiskInfo(att.score);
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low/40 transition-colors';
+          tr.innerHTML = `
+            <td class="py-3 px-4 whitespace-nowrap text-on-surface">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-[11px] font-bold shrink-0">${attemptNum}</span>
+                <div class="flex flex-col">
+                  <span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Attempt ${attemptNum}</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">${att.date}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap font-semibold ${risk.colorClass}">
+              <span class="font-headline-sm text-headline-sm">${att.score.toFixed(1)}%</span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium ${risk.badgeClass}">
+                <span class="w-1.5 h-1.5 rounded-full ${risk.barColor}"></span>
+                ${risk.fullLabel}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <button type="button" class="view-attempt-detail-btn px-3 py-1.5 rounded-lg text-primary bg-surface-container-low hover:bg-surface-container font-label-sm text-label-sm font-semibold transition-colors inline-flex items-center gap-1">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </button>
+            </td>
+          `;
+
+          tr.querySelector('.view-attempt-detail-btn').addEventListener('click', () => {
+            openAssessmentDetailModal(user, att, attemptNum);
+          });
+
+          tableBody.appendChild(tr);
+        });
+      }
+
+
+      /* =========================================================
+         3. ASSESSMENT DETAIL DRILL-DOWN
+         ========================================================= */
+      function openAssessmentDetailModal(user, attempt, attemptNum) {
+        currentSelectedAttempt = attempt;
+        hideModal(assessmentHistoryModal);
+
+        const resolvedAttemptNum = attemptNum || attempt.attemptNumber || 1;
+        document.getElementById('detailAttemptTitle').textContent = `Assessment Detail – Attempt ${resolvedAttemptNum}`;
+        document.getElementById('detailModalSubtitle').textContent = `${user.name} • Completed on ${attempt.date}`;
+        document.getElementById('detailOverallScore').textContent = `${attempt.score.toFixed(1)}%`;
+
+        const risk = getRiskInfo(attempt.score);
+        const riskBadge = document.getElementById('detailRiskBadge');
+        riskBadge.textContent = `${risk.label} (${risk.subLabel})`;
+        riskBadge.className = `px-3 py-1 rounded-full text-label-sm font-semibold ${risk.badgeClass}`;
+
+        // Build 6 categories progress breakdown
+        const catContainer = document.getElementById('detailCategoriesList');
+        catContainer.innerHTML = '';
+
+        attempt.categories.forEach(cat => {
+          const catColor = getCategoryProgressColor(cat.score);
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-1.5 p-3 rounded-xl bg-surface-container-low/60 border border-slate-100';
+          row.innerHTML = `
+            <div class="flex items-center justify-between text-body-sm font-medium">
+              <span class="text-on-surface font-semibold">${cat.name}</span>
+              <span class="font-bold text-on-surface">${cat.score}%</span>
+            </div>
+            <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+              <div class="${catColor} h-full rounded-full transition-all duration-300" style="width: ${cat.score}%"></div>
+            </div>
+          `;
+          catContainer.appendChild(row);
+        });
+
+        showModal(assessmentDetailModal);
+      }
+
+      function returnToHistoryModal() {
+        hideModal(assessmentDetailModal);
+        showModal(assessmentHistoryModal);
+      }
+
+      document.getElementById('detailBackToHistoryBtn').addEventListener('click', returnToHistoryModal);
+      document.getElementById('detailBackBottomBtn').addEventListener('click', returnToHistoryModal);
+
+
+      /* =========================================================
+         4. ACCOUNT STATUS TOGGLE (confirmation & update)
+         ========================================================= */
+      document.getElementById('menuActionToggleStatus').addEventListener('click', () => {
+        closeDropdown();
+        if (!activeUserData) return;
+
+        const isCurrentlyActive = activeUserData.status === 'Active';
+        const titleEl = document.getElementById('confirmModalTitle');
+        const bodyEl = document.getElementById('confirmModalBody');
+        const confirmBtn = document.getElementById('confirmActionBtn');
+        const iconWrapper = document.getElementById('confirmIconWrapper');
+        const icon = document.getElementById('confirmIcon');
+
+        document.getElementById('confirmUserName').textContent = activeUserData.name;
+        document.getElementById('confirmUserEmail').textContent = activeUserData.email;
+
+        if (isCurrentlyActive) {
+          titleEl.textContent = 'Deactivate User Account';
+          bodyEl.textContent = `Are you sure you want to deactivate ${activeUserData.name}'s account? The user will temporarily be unable to access CyberSense assessments until reactivated.`;
+          confirmBtn.textContent = 'Confirm Deactivation';
+          confirmBtn.className = 'px-5 py-2.5 rounded-xl font-label-lg text-label-lg font-medium bg-error text-on-error hover:bg-error/90 transition-colors shadow-sm';
+          iconWrapper.className = 'w-10 h-10 rounded-xl bg-error-container text-error flex items-center justify-center flex-shrink-0';
+          icon.textContent = 'warning';
+        } else {
+          titleEl.textContent = 'Activate User Account';
+          bodyEl.textContent = `Are you sure you want to activate ${activeUserData.name}'s account? The user will immediately regain access to CyberSense portal assessments and safety modules.`;
+          confirmBtn.textContent = 'Confirm Activation';
+          confirmBtn.className = 'px-5 py-2.5 rounded-xl font-label-lg text-label-lg font-medium bg-[#2F8F5B] text-on-primary hover:bg-[#2F8F5B]/90 transition-colors shadow-sm';
+          iconWrapper.className = 'w-10 h-10 rounded-xl bg-[#EBF6F0] text-[#2F8F5B] flex items-center justify-center flex-shrink-0';
+          icon.textContent = 'verified_user';
+        }
+
+        showModal(confirmToggleModal);
+      });
+
+      document.getElementById('confirmActionBtn').addEventListener('click', () => {
+        if (!activeRowElement || !activeUserData) return;
+
+        const newStatus = activeUserData.status === 'Active' ? 'Inactive' : 'Active';
+        activeRowElement.setAttribute('data-status', newStatus);
+        activeUserData.status = newStatus;
+
+        // Update table cell
+        const statusCell = activeRowElement.querySelector('td:nth-child(2)');
+        if (newStatus === 'Active') {
+          statusCell.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-[#EBF6F0] text-[#2F8F5B]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]"></span>
+              Active
+            </span>
+          `;
+        } else {
+          statusCell.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container text-on-surface-variant">
+              <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+              Inactive
+            </span>
+          `;
+        }
+
+        // Update summary cards reactively
+        const activeStatEl = document.getElementById('statActiveUsers');
+        const inactiveStatEl = document.getElementById('statInactiveUsers');
+        let activeVal = parseInt(activeStatEl.textContent.replace(/,/g, ''), 10);
+        let inactiveVal = parseInt(inactiveStatEl.textContent.replace(/,/g, ''), 10);
+
+        if (newStatus === 'Inactive') {
+          activeVal--;
+          inactiveVal++;
+        } else {
+          activeVal++;
+          inactiveVal--;
+        }
+
+        activeStatEl.textContent = activeVal.toLocaleString();
+        inactiveStatEl.textContent = inactiveVal.toLocaleString();
+
+        hideModal(confirmToggleModal);
+        filterUsers();
+      });
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        hideModal(confirmToggleModal);
+      });
+
+
+      /* =========================================================
+         MODAL DISMISS HANDLERS
+         ========================================================= */
+
+      // Close buttons
+      document.querySelectorAll('.modal-close-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modalId = btn.getAttribute('data-modal');
+          if (modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) hideModal(modal);
+          } else {
+            [viewDetailsModal, assessmentHistoryModal, assessmentDetailModal, confirmToggleModal].forEach(hideModal);
+          }
+        });
+      });
+
+      // Backdrop click
+      [viewDetailsModal, assessmentHistoryModal, assessmentDetailModal, confirmToggleModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            hideModal(modal);
+          }
+        });
+      });
+
+      // ESC key to dismiss open modal / dropdown
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+          [viewDetailsModal, assessmentHistoryModal, assessmentDetailModal, confirmToggleModal].forEach(modal => {
+            if (!modal.classList.contains('hidden')) {
+              hideModal(modal);
+            }
+          });
+        }
+      });
+
+
+      /* =========================================================
+         5. SEARCH & FILTER
+         ========================================================= */
+      function filterUsers() {
+        const query = (searchInput.value || '').toLowerCase().trim();
+        const selectedStatus = statusFilterSelect.value;
+        const userRows = document.querySelectorAll('.user-row');
+        let visibleCount = 0;
+
+        userRows.forEach(row => {
+          const name = (row.getAttribute('data-name') || '').toLowerCase();
+          const email = (row.getAttribute('data-email') || '').toLowerCase();
+          const status = row.getAttribute('data-status');
+
+          const matchesQuery = !query || name.includes(query) || email.includes(query);
+          const matchesStatus = selectedStatus === 'all' || status === selectedStatus;
+
+          if (matchesQuery && matchesStatus) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        const paginationSummary = document.getElementById('paginationSummary');
+        if (paginationSummary) {
+          paginationSummary.innerHTML = `Showing <span class="font-semibold text-on-surface">${visibleCount > 0 ? 1 : 0}</span>-<span class="font-semibold text-on-surface">${visibleCount}</span> of <span class="font-semibold text-on-surface">2,845</span> users`;
+        }
+      }
+
+      searchInput.addEventListener('input', filterUsers);
+      statusFilterSelect.addEventListener('change', filterUsers);
+
+    })();
+  </script>
+
+</body>
+
+</html>
