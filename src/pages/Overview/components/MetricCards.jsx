@@ -37,7 +37,7 @@ function MetricCards() {
   return (
     <section
       aria-label="Key platform statistics"
-      className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       {metrics.map((metric) => (
         <article
@@ -45,7 +45,7 @@ function MetricCards() {
           className="flex flex-col justify-between rounded-xl bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
         >
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs leading-4 font-medium text-[#505f7b]">
+            <span className="text-xs leading-4 font-medium tracking-[0.01em] text-[#505f7b]">
               {metric.label}
             </span>
             <div

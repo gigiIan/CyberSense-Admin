@@ -77,7 +77,7 @@ function CategoryPerformance() {
                     >
                       {category.icon}
                     </span>
-                    <span className="text-xs leading-4 font-medium text-[#121c2a]">
+                    <span className="text-xs leading-4 font-medium tracking-[0.01em] text-[#121c2a]">
                       {category.label}
                     </span>
                   </div>

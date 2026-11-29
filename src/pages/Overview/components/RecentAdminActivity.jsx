@@ -75,7 +75,7 @@ function RecentAdminActivity() {
         <div className="flex items-center gap-2">
           <Link
             to="/admin/audit-log"
-            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs leading-4 font-medium text-[#022448] transition-colors hover:bg-[#eff4ff] hover:text-[#1e3a5f]"
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs leading-4 font-medium tracking-[0.01em] text-[#022448] transition-colors hover:bg-[#eff4ff] hover:text-[#1e3a5f]"
           >
             <span>View Full Audit Log</span>
             <span className="material-symbols-outlined text-[16px]">
@@ -116,7 +116,7 @@ function RecentAdminActivity() {
             </tr>
           </thead>
 
-          <tbody className="text-sm leading-[22px] text-[#121c2a]">
+          <tbody className="divide-y divide-[#e6eeff] text-sm leading-[22px] text-[#121c2a]">
             {activities.map((activity) => (
               <tr
                 key={`${activity.targetId}-${activity.action}`}
@@ -141,7 +141,7 @@ function RecentAdminActivity() {
                 </td>
                 <td className="px-4 py-3.5">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] leading-[14px] font-medium ${activity.actionClass}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] leading-[14px] font-medium tracking-[0.03em] ${activity.actionClass}`}
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${activity.dotClass}`} />
                     {activity.action}
@@ -149,7 +149,7 @@ function RecentAdminActivity() {
                 </td>
                 <td className="px-4 py-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#e6eeff] px-2 py-0.5 font-mono text-[11px] leading-[14px] text-[#43474e]">
+                    <span className="rounded bg-[#e6eeff] px-2 py-0.5 font-mono text-[11px] leading-[14px] tracking-[0.03em] text-[#43474e]">
                       {activity.targetId}
                     </span>
                     <span className="text-xs leading-[18px] text-[#121c2a]">
@@ -158,7 +158,7 @@ function RecentAdminActivity() {
                   </div>
                 </td>
                 <td className="px-6 py-3.5 text-right">
-                  <span className="text-xs leading-4 font-medium text-[#121c2a]">
+                  <span className="text-xs leading-4 font-medium tracking-[0.01em] text-[#121c2a]">
                     {activity.date}
                   </span>
                 </td>

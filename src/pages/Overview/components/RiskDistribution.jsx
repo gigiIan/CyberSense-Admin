@@ -88,7 +88,7 @@ function RiskDistribution() {
             </svg>
 
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-[28px] leading-9 font-bold text-[#121c2a]">
+              <span className="text-[28px] leading-tight font-bold text-[#121c2a]">
                 4,120
               </span>
               <span className="text-[11px] leading-[14px] font-semibold tracking-wider text-[#505f7b] uppercase">
@@ -107,16 +107,16 @@ function RiskDistribution() {
                   <span
                     className={`h-3 w-3 shrink-0 rounded-full ${risk.dotColor}`}
                   />
-                  <span className="text-xs leading-4 font-medium text-[#121c2a]">
+                  <span className="text-xs leading-4 font-medium tracking-[0.01em] text-[#121c2a]">
                     {risk.label}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs leading-4 font-medium text-[#505f7b]">
+                  <span className="text-xs leading-4 font-medium tracking-[0.01em] text-[#505f7b]">
                     {risk.value}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] leading-[14px] font-semibold ${risk.badgeBackground}`}
+                    className={`rounded-full px-2 py-0.5 text-[11px] leading-[14px] font-semibold tracking-[0.03em] ${risk.badgeBackground}`}
                     style={{ color: risk.color }}
                   >
                     {risk.percentage}

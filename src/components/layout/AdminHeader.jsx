@@ -2,7 +2,7 @@ import { NavLink } from 'react-router'
 
 function AdminHeader() {
   return (
-    <header className="fixed top-0 right-0 left-64 z-40 flex h-16 items-center justify-between bg-white/90 px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+    <header className="fixed top-0 right-0 left-64 z-40 flex h-16 items-center justify-between bg-[#ffffff]/90 px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
       <div className="flex items-center gap-1 text-xs leading-4 font-medium tracking-[0.01em] text-[#43474e]">
         <span className="material-symbols-outlined text-[20px] text-[#022448]">
           shield
