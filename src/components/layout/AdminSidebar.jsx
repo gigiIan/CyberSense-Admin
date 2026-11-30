@@ -3,7 +3,6 @@ import { NavLink } from 'react-router'
 const mainNavigation = [
   { to: '/admin/overview', icon: 'dashboard', label: 'Overview' },
   { to: '/admin/users', icon: 'group', label: 'Users' },
-  { to: '/admin/behavior-analytics', icon: 'hub', label: 'Behavior Analytics' },
   { to: '/admin/questions', icon: 'help_center', label: 'Questions' },
   { to: '/admin/recommendations', icon: 'verified_user', label: 'Recommendations' },
   { to: '/admin/audit-log', icon: 'history', label: 'Audit Log' },
